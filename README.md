@@ -22,6 +22,7 @@ problems := builder.Check([]pcbuildapi.Part{cpu, board, ram})
 | `Rules` | `[]Rule` | `pcbuildapi.DefaultRules()` |
 | `Single` | `[]string` | `cpu` `board` `case` `psu` `cooler` |
 | `PowerReserve` | `int64` | `30` percent |
+| `UI` | `Frontend` | none; `pcbuildui.New(pcbuildui.Config{})` |
 | `Logger` | `*slog.Logger` | `slog.Default()` |
 
 ## Custom

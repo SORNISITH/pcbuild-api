@@ -48,6 +48,11 @@ type Rule struct {
 	Message string                 // "the processor does not fit on the mainboard"
 }
 
+// Frontend [Interface]: mounts the page.
+type Frontend interface {
+	Mount(router gin.IRouter, api string) error
+}
+
 // Config [Public]: settings and dependencies.
 type Config struct {
 	Router       gin.IRouter                                            // r, or nil -> no routes
@@ -56,6 +61,7 @@ type Config struct {
 	Rules        []Rule                                                 // pcbuildapi.DefaultRules() (default)
 	Single       []string                                               // []string{"cpu", "board", "case", "psu", "cooler"} (default), only one in a PC
 	PowerReserve int64                                                  // 30 (default) percent more than all parts need
+	UI           Frontend                                               // pcbuildui.New(pcbuildui.Config{}), or nil -> no page
 	Logger       *slog.Logger                                           // slog.Default() (default)
 }
 
@@ -130,6 +136,9 @@ func (m *Module) Init() error {
 	}
 	m.config.Router.GET(m.config.Prefix+"/parts", m.handleParts)
 	m.config.Router.POST(m.config.Prefix+"/check", m.handleCheck)
+	if m.config.UI != nil {
+		return m.config.UI.Mount(m.config.Router, m.config.Prefix)
+	}
 	return nil
 }
 
