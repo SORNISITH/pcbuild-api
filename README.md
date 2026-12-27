@@ -63,6 +63,5 @@ Lists with a comma: `"ATX, Micro-ATX"`. A missing spec gives a problem with `"su
 
 ## Limits
 
-- Page: `pcbuild-ui`.
 - It knows only these rules: BIOS versions, cables and screws are not checked.
 - `check` reads all parts each time: keep them in memory over some thousand parts.
