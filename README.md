@@ -1,5 +1,7 @@
 # pcbuild-api: Checks that PC parts fit together
 
+**[Example](https://sornisith.github.io/example/pcbuild-api)**
+
 Customers choose parts from your shop and see at once what does not fit: processor and mainboard, memory, case, cooler and power supply.
 
 ## Configuration
